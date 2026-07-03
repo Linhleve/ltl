@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gửi Người Tôi Yêu</title>
+  <style>
+    :root {
+      --night-deep: #fff0f6;
+      --night-mid: #ffd9e8;
+      --night-glow: #ffb8d4;
+      --rose: #ff6f9c;
+      --rose-soft: #d6336c;
+      --gold: #d9932c;
+      --cream: #4a1030;
+      --paper: #fffaf5;
+      --ink: #3a1028;
+      --sparkle: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--night-deep);
+      color: var(--cream);
+      font-family: 'Quicksand-fallback', -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @font-face {
+      font-family: 'DisplayFont';
+      src: local('Georgia');
+    }
+
+    h1,
+    h2,
+    .display {
+      font-family: 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive;
+      font-weight: 400;
+    }
+
+    .body-font {
+      font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+    }
+
+    /* ---------- Starfield / hearts background ---------- */
+    #sky {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, var(--night-glow) 0%, var(--night-mid) 45%, var(--night-deep) 100%);
+      z-index: -2;
+    }
+
+    .star {
+      position: fixed;
+      background: var(--sparkle);
+      box-shadow: 0 0 6px rgba(255, 255, 255, .9);
+      border-radius: 50%;
+      opacity: .85;
+      animation: twinkle 3s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: .2;
+      }
+
+      50% {
+        opacity: .9;
+      }
+    }
+
+    .heart-float {
+      position: fixed;
+      bottom: -10%;
+      font-size: 20px;
+      color: var(--rose);
+      opacity: .55;
+      animation: floatUp linear infinite;
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: .6;
+      }
+
+      90% {
+        opacity: .5;
+      }
+
+      100% {
+        transform: translateY(-110vh) translateX(20px) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6vh 6vw;
+    }
+
+    /* ---------- Hero ---------- */
+    #hero .eyebrow {
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      font-size: .7rem;
+      color: var(--rose-soft);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeIn 1.4s ease forwards .3s;
+    }
+
+    #hero h1 {
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(255, 210, 122, .35);
+      opacity: 0;
+      animation: fadeIn 1.6s ease forwards .7s;
+    }
+
+    #hero .sub {
+      margin-top: 1.6rem;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: var(--cream);
+      opacity: 0;
+      max-width: 520px;
+      line-height: 1.7;
+      animation: fadeIn 1.6s ease forwards 1.3s;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      from {
+        transform: translateY(14px);
+      }
+    }
+
+    .scroll-cue {
+      margin-top: 4rem;
+      width: 26px;
+      height: 42px;
+      border: 2px solid var(--rose-soft);
+      border-radius: 20px;
+      position: relative;
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards 2s;
+    }
+
+    .scroll-cue::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      background: var(--rose-soft);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      animation: cueMove 1.6s ease-in-out infinite;
+    }
+
+    @keyframes cueMove {
+      0% {
+        top: 8px;
+        opacity: 1;
+      }
+
+      70% {
+        top: 24px;
+        opacity: 0;
+      }
+
+      100% {
+        top: 24px;
+        opacity: 0;
+      }
+    }
+
+    /* ---------- Reasons ---------- */
+    #reasons h2 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      color: var(--rose-soft);
+      margin-bottom: 3rem;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.6rem;
+      max-width: 960px;
+      width: 100%;
+    }
+
+    .reason-card {
+      background: rgba(255, 255, 255, .55);
+      border: 1px solid rgba(214, 51, 108, .18);
+      backdrop-filter: blur(6px);
+      border-radius: 18px;
+      padding: 2rem 1.4rem;
+      font-size: 1rem;
+      line-height: 1.6;
+      box-shadow: 0 10px 30px rgba(214, 51, 108, .08);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease, border-color .3s ease;
+    }
+
+    .reason-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reason-card:hover {
+      border-color: var(--rose);
+    }
+
+    .reason-card .num {
+      display: block;
+      font-family: 'Snell Roundhand', 'Brush Script MT', cursive;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: .6rem;
+    }
+
+    /* ---------- Envelope ---------- */
+    #letter h2 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      color: var(--rose-soft);
+      margin-bottom: 2.5rem;
+    }
+
+    .envelope-wrap {
+      perspective: 1400px;
+      width: min(90vw, 380px);
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      cursor: pointer;
+    }
+
+    .env-body {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, var(--paper), #f0dcc4);
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .4);
+      overflow: hidden;
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      border-left: 190px solid transparent;
+      border-right: 190px solid transparent;
+      border-top: 130px solid #e7c9a3;
+      transform-origin: top;
+      transition: transform .9s cubic-bezier(.6, -0.28, .35, 1.5);
+      z-index: 3;
+    }
+
+    .envelope.open .env-flap {
+      transform: rotateX(180deg);
+    }
+
+    .env-seal {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 46px;
+      height: 46px;
+      background: var(--rose);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .35);
+      z-index: 4;
+      transition: opacity .3s ease;
+    }
+
+    .envelope.open .env-seal {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .env-letter {
+      position: absolute;
+      left: 8%;
+      bottom: 8px;
+      width: 84%;
+      height: 0%;
+      background: var(--paper);
+      border-radius: 6px;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, .15);
+      overflow: hidden;
+      transition: height 1s ease .3s, bottom 1s ease .3s;
+      z-index: 2;
+    }
+
+    .envelope.open .env-letter {
+      height: 92%;
+      bottom: 70px;
+    }
+
+    .env-letter p {
+      color: var(--ink);
+      font-size: .92rem;
+      line-height: 1.65;
+      padding: 1.4rem 1.2rem;
+      opacity: 0;
+      transition: opacity .6s ease .9s;
+    }
+
+    .envelope.open .env-letter p {
+      opacity: 1;
+    }
+
+    .env-hint {
+      margin-top: 1.4rem;
+      font-size: .85rem;
+      color: var(--rose-soft);
+      opacity: .85;
+    }
+
+    /* ---------- Password Gate ---------- */
+    #gate h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--rose-soft);
+      margin-bottom: .6rem;
+    }
+
+    #gate .desc {
+      color: var(--cream);
+      opacity: .8;
+      margin-bottom: 2rem;
+      max-width: 380px;
+    }
+
+    #gate.hide-gate {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    /* PIN pad card */
+    .pin-card {
+      background: rgba(255, 240, 245, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 182, 207, 0.55);
+      border-radius: 28px;
+      padding: 2.2rem 2rem 2rem;
+      box-shadow: 0 20px 60px rgba(214, 51, 108, 0.18), 0 4px 16px rgba(214, 51, 108, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+      width: min(88vw, 320px);
+    }
+
+    /* Heart icon pulse */
+    .pin-heart {
+      font-size: 2rem;
+      animation: heartPulse 1.8s ease-in-out infinite;
+      line-height: 1;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    /* Dot indicators */
+    .pin-dots {
+      display: flex;
+      gap: .65rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid rgba(214, 51, 108, 0.45);
+      background: transparent;
+      transition: background .25s ease, border-color .25s ease, transform .2s ease;
+    }
+
+    .pin-dot.filled {
+      background: var(--rose);
+      border-color: var(--rose);
+      transform: scale(1.15);
+    }
+
+    /* Numeric keypad */
+    .pin-keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: .65rem;
+      width: 100%;
+    }
+
+    .pin-key {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.75);
+      color: #c23273;
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(214, 51, 108, 0.12);
+      transition: background .18s ease, transform .15s ease, box-shadow .18s ease;
+      width: 62px;
+      height: 62px;
+      margin: auto;
+    }
+
+    .pin-key:hover {
+      background: rgba(255, 182, 207, 0.6);
+      transform: scale(1.08);
+      box-shadow: 0 6px 18px rgba(214, 51, 108, 0.22);
+    }
+
+    .pin-key:active {
+      transform: scale(0.93);
+      background: rgba(214, 51, 108, 0.18);
+    }
+
+    .pin-key.key-del {
+      font-size: 1rem;
+      background: rgba(255, 200, 218, 0.5);
+    }
+
+    .pin-key.key-zero {
+      grid-column: 2;
+    }
+
+    .pin-key.key-del-pos {
+      grid-column: 3;
+    }
+
+    /* Error message */
+    .gate-error {
+      color: #e05b8a;
+      font-size: .82rem;
+      min-height: 1.1em;
+      opacity: 0;
+      transition: opacity .3s ease;
+      text-align: center;
+    }
+
+    .gate-error.show {
+      opacity: 1;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-9px); }
+      40%, 60% { transform: translateX(9px); }
+    }
+
+    .shake {
+      animation: shake .55s;
+    }
+
+    @keyframes lockBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ---------- Gallery (ảnh di chuyển) ---------- */
+    #gallery {
+      display: none;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    #gallery.unlocked {
+      display: flex;
+    }
+
+    #gallery h2 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      color: var(--rose-soft);
+      margin-bottom: .6rem;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards .2s;
+    }
+
+    #gallery .desc {
+      color: var(--cream);
+      opacity: .75;
+      margin-bottom: 2.2rem;
+      max-width: 440px;
+      animation: fadeIn 1s ease forwards .4s;
+    }
+
+    .gallery-field {
+      position: relative;
+      width: 100%;
+      max-width: 1000px;
+      height: 62vh;
+      min-height: 380px;
+    }
+
+    .photo-card {
+      position: absolute;
+      width: 170px;
+      height: 210px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, var(--paper), #f0dcc4);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, .45);
+      padding: 10px;
+      cursor: pointer;
+      animation: driftPhoto var(--dur, 14s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      transition: transform .35s ease, box-shadow .35s ease;
+      will-change: transform;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.1) rotate(0deg) !important;
+      z-index: 30;
+      box-shadow: 0 28px 55px rgba(0, 0, 0, .6);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .photo-card .ph-placeholder {
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--rose-soft), var(--gold));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      gap: .4rem;
+    }
+
+    .photo-card .ph-placeholder span.icon {
+      font-size: 1.8rem;
+    }
+
+    .photo-card .ph-placeholder span.label {
+      font-size: .7rem;
+      letter-spacing: .05em;
+      font-family: 'Century Gothic', 'Trebuchet MS', sans-serif;
+    }
+
+    @keyframes driftPhoto {
+      0% {
+        transform: translate(0, 0) rotate(var(--r, 0deg));
+      }
+
+      25% {
+        transform: translate(var(--dx, 18px), calc(var(--dy, 14px) * -1)) rotate(calc(var(--r, 0deg) + 3deg));
+      }
+
+      50% {
+        transform: translate(calc(var(--dx, 18px) * -1), var(--dy, 14px)) rotate(calc(var(--r, 0deg) - 3deg));
+      }
+
+      75% {
+        transform: translate(var(--dx, 18px), var(--dy, 14px)) rotate(var(--r, 0deg));
+      }
+
+      100% {
+        transform: translate(0, 0) rotate(var(--r, 0deg));
+      }
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 4, 18, .92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .35s ease;
+      padding: 5vh 5vw;
+    }
+
+    .lightbox.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-inner {
+      max-width: 88vw;
+      max-height: 88vh;
+    }
+
+    .lightbox img {
+      max-width: 88vw;
+      max-height: 88vh;
+      border-radius: 14px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+      display: block;
+    }
+
+    .lightbox .lb-placeholder {
+      width: 60vw;
+      max-width: 420px;
+      height: 50vh;
+      max-height: 420px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--rose-soft), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: var(--ink);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 32px;
+      color: var(--cream);
+      font-size: 1.8rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    /* ---------- Footer ---------- */
+    #footer {
+      min-height: 60vh;
+    }
+
+    #footer .display {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(255, 210, 122, .3);
+      margin-bottom: 1rem;
+    }
+
+    #footer .signature {
+      color: var(--rose-soft);
+      font-size: 1.1rem;
+      letter-spacing: .05em;
+    }
+
+    ::selection {
+      background: var(--rose);
+      color: var(--night-deep);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="sky"></div>
+  <div id="hearts-layer"></div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="eyebrow">một lá thư nhỏ &nbsp;•&nbsp; gửi đến người thương</div>
+    <h1 class="display">Gửi Người Toi Yêu</h1>
+    <p class="sub body-font">Dành tặng bé món quà nhỏ bé<br>Hy vọng bé sẽ thích nha.</p>
+    <div class="scroll-cue"></div>
+  </section>
+
+
+  <!-- LETTER -->
+  <section id="letter">
+    <h2 class="display">Một lá thư nhỏ</h2>
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope">
+        <div class="env-letter">
+          <p class="body-font">
+            Gửi người toi iu iu,<br><br>
+            Cảm ơn vì đã chở thành một người đặc biệt của toi nho.
+            Mong rằng chúng ta sẽ còn đi cùng nhau thật xa, thật lâu.<br><br>
+            IU thương b nhiều nhắm ó. 💌
+          </p>
+        </div>
+        <div class="env-flap"></div>
+        <div class="env-seal">💗</div>
+        <div class="env-body"></div>
+      </div>
+    </div>
+    <div class="env-hint body-font">chạm vào phong bì để mở thư nhé</div>
+  </section>
+
+  <!-- PASSWORD GATE -->
+  <section id="gate">
+    <h2 class="display">Một góc riêng</h2>
+    <p class="desc body-font">Nhập đúng mật khẩu để mở khoá những tấm ảnh nhé.</p>
+    <div class="pin-card" id="pin-card">
+      <div class="pin-heart">💗</div>
+      <div class="pin-dots" id="pin-dots">
+        <div class="pin-dot" id="dot-0"></div>
+        <div class="pin-dot" id="dot-1"></div>
+        <div class="pin-dot" id="dot-2"></div>
+        <div class="pin-dot" id="dot-3"></div>
+        <div class="pin-dot" id="dot-4"></div>
+        <div class="pin-dot" id="dot-5"></div>
+        <div class="pin-dot" id="dot-6"></div>
+        <div class="pin-dot" id="dot-7"></div>
+      </div>
+      <div class="pin-keypad" id="pin-keypad">
+        <button class="pin-key" data-val="1">1</button>
+        <button class="pin-key" data-val="2">2</button>
+        <button class="pin-key" data-val="3">3</button>
+        <button class="pin-key" data-val="4">4</button>
+        <button class="pin-key" data-val="5">5</button>
+        <button class="pin-key" data-val="6">6</button>
+        <button class="pin-key" data-val="7">7</button>
+        <button class="pin-key" data-val="8">8</button>
+        <button class="pin-key" data-val="9">9</button>
+        <button class="pin-key key-zero" data-val="0">0</button>
+        <button class="pin-key key-del key-del-pos" id="pin-del">⌫</button>
+      </div>
+      <div class="gate-error body-font" id="gate-error">Sai rồi, thử lại nhé 💔</div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="display">Những khoảnh khắc</h2>
+    <p class="desc body-font">Chạm vào một tấm ảnh để xem to hơn nhé.</p>
+    <div class="gallery-field" id="gallery-field"></div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightbox-close">&times;</button>
+    <div class="lightbox-inner" id="lightbox-inner"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <section id="footer">
+    <div class="display">Mãi bên nhau nhé 💕</div>
+    <div class="signature body-font">— với tất cả yêu thương từ toi —</div>
+  </section>
+
+  <script>
+    // ---- Mật khẩu để mở khoá album ảnh (sửa lại thành mật khẩu của hai bạn!) ----
+    const CORRECT_PASSWORD = "18032006";
+
+    // ---- Danh sách ảnh ----
+    // Cách thêm ảnh thật: đặt file ảnh vào cùng thư mục với file html này,
+    // rồi ghi tên file vào mảng bên dưới, ví dụ: "anh1.jpg".
+    // Nếu để trống ("") thì ô đó sẽ hiện khung giữ chỗ (placeholder) hình trái tim.
+    const PHOTOS = [
+      "", "", "", "", "", ""
+    ];
+
+    const gate = document.getElementById('gate');
+    const gateError = document.getElementById('gate-error');
+    const gallery = document.getElementById('gallery');
+    const galleryField = document.getElementById('gallery-field');
+    const pinCard = document.getElementById('pin-card');
+    const pinDots = document.querySelectorAll('.pin-dot');
+
+    let pinValue = '';
+    const PIN_LENGTH = CORRECT_PASSWORD.length;
+
+    function updateDots() {
+      pinDots.forEach((dot, i) => {
+        dot.classList.toggle('filled', i < pinValue.length);
+      });
+    }
+
+    function tryUnlock() {
+      if (pinValue === CORRECT_PASSWORD) {
+        gateError.classList.remove('show');
+        gate.classList.add('hide-gate');
+        setTimeout(() => {
+          buildGallery();
+          gallery.classList.add('unlocked');
+          gallery.scrollIntoView({ behavior: 'smooth' });
+        }, 500);
+      } else {
+        gateError.classList.add('show');
+        pinCard.classList.add('shake');
+        pinValue = '';
+        updateDots();
+        setTimeout(() => pinCard.classList.remove('shake'), 600);
+      }
+    }
+
+    document.getElementById('pin-keypad').addEventListener('click', e => {
+      const key = e.target.closest('.pin-key');
+      if (!key || key.id === 'pin-del') return;
+      if (pinValue.length < PIN_LENGTH) {
+        pinValue += key.dataset.val;
+        updateDots();
+        if (pinValue.length === PIN_LENGTH) {
+          setTimeout(tryUnlock, 180);
+        }
+      }
+    });
+
+    document.getElementById('pin-del').addEventListener('click', () => {
+      if (pinValue.length > 0) {
+        pinValue = pinValue.slice(0, -1);
+        gateError.classList.remove('show');
+        updateDots();
+      }
+    });
+
+    let galleryBuilt = false;
+    function buildGallery() {
+      if (galleryBuilt) return;
+      galleryBuilt = true;
+      const fieldW = galleryField.clientWidth || 900;
+      const fieldH = galleryField.clientHeight || 500;
+      const cardW = 170, cardH = 210;
+      const placed = [];
+
+      PHOTOS.forEach((src, i) => {
+        const card = document.createElement('div');
+        card.className = 'photo-card';
+
+        // random position that avoids too much overlap
+        let x, y, tries = 0;
+        do {
+          x = Math.random() * (fieldW - cardW);
+          y = Math.random() * (fieldH - cardH);
+          tries++;
+        } while (tries < 25 && placed.some(p => Math.abs(p.x - x) < cardW * 0.7 && Math.abs(p.y - y) < cardH * 0.6));
+        placed.push({ x, y });
+
+        card.style.left = x + 'px';
+        card.style.top = y + 'px';
+        card.style.setProperty('--r', (Math.random() * 16 - 8) + 'deg');
+        card.style.setProperty('--dx', (14 + Math.random() * 16) + 'px');
+        card.style.setProperty('--dy', (10 + Math.random() * 14) + 'px');
+        card.style.setProperty('--dur', (10 + Math.random() * 8) + 's');
+        card.style.setProperty('--delay', (Math.random() * -10) + 's');
+        card.style.zIndex = i + 1;
+
+        if (src) {
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = 'Kỷ niệm ' + (i + 1);
+          card.appendChild(img);
+          card.addEventListener('click', () => openLightbox(src, true));
+        } else {
+          const ph = document.createElement('div');
+          ph.className = 'ph-placeholder';
+          ph.innerHTML = '<span class="icon">🤍</span><span class="label">Ảnh ' + (i + 1) + '</span>';
+          card.appendChild(ph);
+          card.addEventListener('click', () => openLightbox(i + 1, false));
+        }
+        galleryField.appendChild(card);
+      });
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxInner = document.getElementById('lightbox-inner');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(data, isImage) {
+      lightboxInner.innerHTML = '';
+      if (isImage) {
+        const img = document.createElement('img');
+        img.src = data;
+        lightboxInner.appendChild(img);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'lb-placeholder';
+        ph.textContent = '🤍';
+        lightboxInner.appendChild(ph);
+      }
+      lightbox.classList.add('show');
+    }
+    function closeLightbox() { lightbox.classList.remove('show'); }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+    document.getElementById('envelope').addEventListener('click', function () {
+      this.classList.toggle('open');
+    });
+
+    // ---- Starfield ----
+    const sky = document.getElementById('sky');
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      const size = Math.random() * 2.4 + 1;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.top = Math.random() * 60 + 'vh';
+      s.style.animationDelay = (Math.random() * 3) + 's';
+      s.style.animationDuration = (2 + Math.random() * 3) + 's';
+      document.body.appendChild(s);
+    }
+
+    // ---- Floating hearts ----
+    const heartsLayer = document.getElementById('hearts-layer');
+    const heartChars = ['💗', '💕', '💖', '♡'];
+    function spawnHeart() {
+      const h = document.createElement('div');
+      h.className = 'heart-float';
+      h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (14 + Math.random() * 20) + 'px';
+      const dur = 8 + Math.random() * 7;
+      h.style.animationDuration = dur + 's';
+      heartsLayer.appendChild(h);
+      setTimeout(() => h.remove(), dur * 1000 + 500);
+    }
+    setInterval(spawnHeart, 900);
+    for (let i = 0; i < 6; i++) setTimeout(spawnHeart, i * 400);
+
+    // ---- Reveal reason cards on scroll ----
+    const cards = document.querySelectorAll('.reason-card');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('show'), i * 90);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: .2 });
+    cards.forEach(c => obs.observe(c));
+  </script>
+
+</body>
+
+</html>
