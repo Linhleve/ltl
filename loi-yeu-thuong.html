@@ -404,8 +404,15 @@
     }
 
     @keyframes heartPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.18); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.18);
+      }
     }
 
     /* Dot indicators */
@@ -495,10 +502,27 @@
     }
 
     @keyframes shake {
-      10%, 90% { transform: translateX(-3px); }
-      20%, 80% { transform: translateX(5px); }
-      30%, 50%, 70% { transform: translateX(-9px); }
-      40%, 60% { transform: translateX(9px); }
+
+      10%,
+      90% {
+        transform: translateX(-3px);
+      }
+
+      20%,
+      80% {
+        transform: translateX(5px);
+      }
+
+      30%,
+      50%,
+      70% {
+        transform: translateX(-9px);
+      }
+
+      40%,
+      60% {
+        transform: translateX(9px);
+      }
     }
 
     .shake {
@@ -506,8 +530,15 @@
     }
 
     @keyframes lockBob {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
     }
 
     /* ---------- Gallery (ảnh di chuyển) ---------- */
@@ -515,6 +546,7 @@
       display: none;
       min-height: 100vh;
       overflow: hidden;
+      padding: 6vh 2vw;
     }
 
     #gallery.unlocked {
@@ -539,10 +571,11 @@
 
     .gallery-field {
       position: relative;
-      width: 100%;
-      max-width: 1000px;
-      height: 62vh;
-      min-height: 380px;
+      width: 96vw;
+      max-width: 1600px;
+      height: 85vh;
+      min-height: 560px;
+      margin: 0 auto;
     }
 
     .photo-card {
@@ -756,10 +789,6 @@
         <div class="pin-dot" id="dot-1"></div>
         <div class="pin-dot" id="dot-2"></div>
         <div class="pin-dot" id="dot-3"></div>
-        <div class="pin-dot" id="dot-4"></div>
-        <div class="pin-dot" id="dot-5"></div>
-        <div class="pin-dot" id="dot-6"></div>
-        <div class="pin-dot" id="dot-7"></div>
       </div>
       <div class="pin-keypad" id="pin-keypad">
         <button class="pin-key" data-val="1">1</button>
@@ -799,14 +828,25 @@
 
   <script>
     // ---- Mật khẩu để mở khoá album ảnh (sửa lại thành mật khẩu của hai bạn!) ----
-    const CORRECT_PASSWORD = "18032006";
+    const CORRECT_PASSWORD = "1803";
 
     // ---- Danh sách ảnh ----
     // Cách thêm ảnh thật: đặt file ảnh vào cùng thư mục với file html này,
     // rồi ghi tên file vào mảng bên dưới, ví dụ: "anh1.jpg".
     // Nếu để trống ("") thì ô đó sẽ hiện khung giữ chỗ (placeholder) hình trái tim.
     const PHOTOS = [
-      "", "", "", "", "", ""
+      "photos/IMG_2336.PNG",
+      "photos/IMG_2348.PNG",
+      "photos/IMG_2447.PNG",
+      "photos/IMG_2475.PNG",
+      "photos/IMG_2476.PNG",
+      "photos/IMG_2477.PNG",
+      "photos/IMG_2478.PNG",
+      "photos/IMG_2479.PNG",
+      "photos/IMG_2480.PNG",
+      "photos/IMG_2481.PNG",
+      "photos/IMG_2482.PNG",
+      "photos/IMG_2483.PNG"
     ];
 
     const gate = document.getElementById('gate');
@@ -830,10 +870,12 @@
         gateError.classList.remove('show');
         gate.classList.add('hide-gate');
         setTimeout(() => {
-          buildGallery();
-          gallery.classList.add('unlocked');
-          gallery.scrollIntoView({ behavior: 'smooth' });
-        }, 500);
+          document.body.style.transition = 'opacity 0.6s ease';
+          document.body.style.opacity = '0';
+          setTimeout(() => {
+            window.location.href = 'anh.html';
+          }, 600);
+        }, 300);
       } else {
         gateError.classList.add('show');
         pinCard.classList.add('shake');
@@ -876,13 +918,15 @@
         const card = document.createElement('div');
         card.className = 'photo-card';
 
-        // random position that avoids too much overlap
+        // random position — ảnh không đè nhau quá 20%
         let x, y, tries = 0;
+        const minGapX = cardW * 0.8;   // ít nhất 80% chiều rộng card phải trống
+        const minGapY = cardH * 0.8;   // ít nhất 80% chiều cao card phải trống
         do {
           x = Math.random() * (fieldW - cardW);
           y = Math.random() * (fieldH - cardH);
           tries++;
-        } while (tries < 25 && placed.some(p => Math.abs(p.x - x) < cardW * 0.7 && Math.abs(p.y - y) < cardH * 0.6));
+        } while (tries < 80 && placed.some(p => Math.abs(p.x - x) < minGapX && Math.abs(p.y - y) < minGapY));
         placed.push({ x, y });
 
         card.style.left = x + 'px';
